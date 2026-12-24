@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+      - run: unzip -o itemvalueupgrade-src.zip -d src-build
+      - run: gradle build --no-daemon
+        working-directory: src-build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: itemvalueupgrade-jar
+          path: src-build/build/libs/
